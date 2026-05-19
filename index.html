@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - ゲームエンジニア志望</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts: タイトル用にシネマティックなフォント -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Noto+Serif+JP:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ========== 背景エフェクト ========== -->
+    <div class="bg-overlay"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ========== ヘッダー / ヒーロー ========== -->
+    <header class="hero">
+      <div class="hero-content">
+        <!-- ★ 自分の名前に変えてください -->
+        <p class="hero-sub fade-in">— Portfolio —</p>
+        <h1 class="hero-title fade-in delay-1">LUCIEL_000</h1>
+        <p class="hero-role fade-in delay-2">ゲームエンジニア志望</p>
+        <a href="#about" class="scroll-btn fade-in delay-3">
+          <span>冒険を始める</span>
+          <svg width="16" height="16" viewBox="0 0 16 16">
+            <path
+              d="M8 1v14M1 8l7 7 7-7"
+              stroke="currentColor"
+              stroke-width="1.5"
+              fill="none"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- ========== ナビゲーション ========== -->
+    <nav class="nav" id="nav">
+      <ul>
+        <li><a href="#about">自己紹介</a></li>
+        <li><a href="#skills">スキル</a></li>
+        <li><a href="#works">制作物</a></li>
+        <li><a href="#contact">GitHub</a></li>
+      </ul>
+      <!-- ハンバーガーボタン（スマホ用） -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="メニュー">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- ========== メインコンテンツ ========== -->
+    <main>
+      <!-- 自己紹介 -->
+      <section class="section" id="about">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="rune">✦</span> 自己紹介 <span class="rune">✦</span>
+          </h2>
+          <div class="about-card card">
+            <div class="about-avatar">
+              <!-- ★ アバター画像があれば <img> タグに差し替えてください -->
+              <div class="avatar-placeholder">⚔</div>
+            </div>
+            <div class="about-text">
+              <!-- ★ 以下の文章を自由に書き換えてください -->
+              <h2>LUCIEL_000</h2>
+              <p class="subtitle">Game Developer / AI Creator</p>
+
+              <p>
+                はじめまして。<br />
+                ゲームエンジニアを目指して学習中の LUCIEL_000 です。
+              </p>
+
+              <p>
+                幼少期からRPGの世界観に魅了され、
+                「いつか自分でゲームを作りたい」という想いを持ち続けてきました。
+              </p>
+
+              <p>
+                現在はPythonを使用し、 オリジナルRPGの制作に挑戦しています。
+              </p>
+
+              <p>
+                福祉業界での経験では、
+                シフト管理やExcelを用いた業務改善などを担当し、
+                問題解決力や継続力を培ってきました。
+              </p>
+
+              <p>
+                プレイヤーの記憶に残る、
+                “物語”と“世界観”を大切にしたゲーム制作を目標に、
+                日々学習と開発を続けています。
+              </p>
+              <!-- ★ 個人情報（任意）を追加・削除してください -->
+              <ul class="about-info">
+                <li><span class="label">名前</span><span>LUCIEL_000</span></li>
+                <li>
+                  <span class="label">状態</span><span>Python修行中 ⚗</span>
+                </li>
+                <li>
+                  <span class="label">目標</span><span>ゲームエンジニア</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- スキル -->
+      <section class="section section-dark" id="skills">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="rune">✦</span> スキル <span class="rune">✦</span>
+          </h2>
+          <div class="skills-grid">
+            <!-- ★ スキルカードは自由にコピー＆削除できます -->
+            <div class="skill-card card">
+              <div class="skill-icon">🐍</div>
+              <h3>Python</h3>
+              <p>学習中。基礎文法・関数・オブジェクト指向を習得中。</p>
+              <div class="skill-bar">
+                <!-- ★ data-level="50" の数値(0〜100)でバーの長さが変わります -->
+                <div class="skill-fill" data-level="50"></div>
+              </div>
+              <span class="skill-level">学習中</span>
+            </div>
+
+            <div class="skill-card card">
+              <div class="skill-icon">🎮</div>
+              <h3>ゲームデザイン</h3>
+              <p>RPGのシナリオ・マップ・バトルシステムを設計中。</p>
+              <div class="skill-bar">
+                <div class="skill-fill" data-level="40"></div>
+              </div>
+              <span class="skill-level">習得中</span>
+            </div>
+
+            <div class="skill-card card">
+              <div class="skill-icon">🌐</div>
+              <h3>HTML / CSS</h3>
+              <p>このポートフォリオサイトを自力で制作できるレベル。</p>
+              <div class="skill-bar">
+                <div class="skill-fill" data-level="60"></div>
+              </div>
+              <span class="skill-level">基礎習得</span>
+            </div>
+
+            <div class="skill-card card">
+              <div class="skill-icon">🔧</div>
+              <h3>Git / GitHub</h3>
+              <p>バージョン管理を学習中。コミット・プッシュができる。</p>
+              <div class="skill-bar">
+                <div class="skill-fill" data-level="35"></div>
+              </div>
+              <span class="skill-level">学習中</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 制作物 -->
+      <section class="section" id="works">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="rune">✦</span> 制作物 <span class="rune">✦</span>
+          </h2>
+          <div class="works-grid">
+            <!-- ★ 制作物カードを自由に増やせます -->
+            <article class="work-card card">
+              <div class="work-tag">制作中</div>
+              <div class="work-icon">🗡</div>
+              <h3>オリジナルRPG</h3>
+              <p>
+                Pythonで開発中のテキストベースRPG。<br />
+                戦闘システム・レベルアップ・アイテム管理を実装予定。
+              </p>
+              <div class="work-links">
+                <!-- ★ href="..." にGitHubのURLを貼ってください -->
+                <a href="#" class="btn-ghost" target="_blank" rel="noopener"
+                  >GitHub</a
+                >
+              </div>
+            </article>
+
+            <article class="work-card card">
+              <div class="work-tag">完成</div>
+              <div class="work-icon">📜</div>
+              <h3>このポートフォリオ</h3>
+              <p>
+                HTML・CSS・JavaScriptで制作したポートフォリオサイト。<br />
+                ダークファンタジー風デザインを自分で実装。
+              </p>
+              <div class="work-links">
+                <a href="#" class="btn-ghost" target="_blank" rel="noopener"
+                  >GitHub</a
+                >
+              </div>
+            </article>
+
+            <!-- ★ 新しい制作物があればここにコピーして追加 -->
+            <article class="work-card card add-card">
+              <div class="work-icon">＋</div>
+              <h3>制作物を追加</h3>
+              <p>新しい作品ができたらここに追加しましょう！</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- GitHub / コンタクト -->
+      <section class="section section-dark" id="contact">
+        <div class="container">
+          <h2 class="section-title">
+            <span class="rune">✦</span> GitHub <span class="rune">✦</span>
+          </h2>
+          <div class="contact-box card">
+            <p>
+              コードはすべてGitHubで公開しています。<br />フィードバック・コラボレーション大歓迎です！
+            </p>
+
+            <!-- ★ href="https://github.com/あなたのユーザー名" に変えてください -->
+            <a
+              href="https://github.com/luciel-000"
+              class="btn-primary"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577
+              0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07
+              3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838
+              1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605
+              -2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303
+              -.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399
+              3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23
+              3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91
+              1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81
+              2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57
+              C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"
+                />
+              </svg>
+              GitHubを見る
+            </a>
+
+            <!-- ★ メールアドレスがあれば href="mailto:you@example.com" に変えてください -->
+<a href="mailto:luciel.code000@email.com" class="btn-ghost">メールで連絡</a>
+            >メールで連絡</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========== フッター ========== -->
+    <footer class="footer">
+      <!-- ★ 名前を変えてください -->
+      <p>© 2026 LUCIEL_000 — Game Engineer Portfolio</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

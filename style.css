@@ -1,0 +1,581 @@
+/* ============================================================
+   style.css — ダークファンタジー風ポートフォリオ
+   ★ カラーや文字サイズは :root の変数を変えると全体に反映されます
+   ============================================================ */
+
+/* ---------- カラー・フォントの変数 ---------- */
+:root {
+  --bg:          #0d0d14;        /* ページ背景 */
+  --bg-section:  #11111c;        /* セクション背景 */
+  --surface:     #181826;        /* カード背景 */
+  --border:      #2e2e4a;        /* ボーダー */
+  --gold:        #c9a84c;        /* メインアクセント（金色） */
+  --gold-light:  #e8c97e;        /* ホバー時の金色 */
+  --crimson:     #8b2020;        /* サブアクセント（深紅） */
+  --crimson-glow:#c0392b;        /* グロー用 */
+  --text:        #d4cfc4;        /* メインテキスト */
+  --text-muted:  #7a7590;        /* サブテキスト */
+  --white:       #f0ebe0;        /* 見出しなど */
+
+  --font-title:  'Cinzel', serif;           /* タイトル用 */
+  --font-body:   'Noto Serif JP', serif;    /* 本文用 */
+
+  --radius:      6px;
+  --transition:  0.3s ease;
+}
+
+/* ---------- リセット & ベース ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+a { color: var(--gold); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--gold-light); }
+
+img { max-width: 100%; display: block; }
+
+ul { list-style: none; }
+
+/* ---------- 背景エフェクト ---------- */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,32,32,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 100%, rgba(46,46,74,0.3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#particles-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ---------- ナビゲーション ---------- */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  height: 60px;
+  background: rgba(13,13,20,0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  transition: background var(--transition);
+}
+
+.nav ul {
+  display: flex;
+  gap: 32px;
+}
+
+.nav a {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+
+.nav a:hover { color: var(--gold); }
+
+/* ハンバーガーボタン（スマホ用） */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+
+/* ---------- ヒーローセクション ---------- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 40px;
+  overflow: hidden;
+}
+
+/* 装飾的な区切り線 */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.hero-sub {
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.5rem, 8vw, 5.5rem);  /* ★ 画面幅に合わせて自動調整 */
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  /* ゴールドのテキストシャドウ */
+  text-shadow:
+    0 0 20px rgba(201,168,76,0.4),
+    0 0 60px rgba(201,168,76,0.15);
+  margin-bottom: 16px;
+}
+
+.hero-role {
+  font-family: var(--font-title);
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  letter-spacing: 0.25em;
+  color: var(--crimson-glow);
+  margin-bottom: 48px;
+}
+
+/* スクロールボタン */
+.scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.4);
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+
+.scroll-btn:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: var(--gold);
+  color: var(--gold-light);
+  box-shadow: 0 0 20px rgba(201,168,76,0.2);
+}
+
+/* ---------- セクション共通 ---------- */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 96px 24px;
+}
+
+.section-dark { background: var(--bg-section); }
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--white);
+  text-align: center;
+  letter-spacing: 0.15em;
+  margin-bottom: 56px;
+}
+
+.rune {
+  color: var(--gold);
+  font-size: 0.8em;
+  vertical-align: middle;
+}
+
+/* ---------- カード共通 ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: 0 4px 30px rgba(201,168,76,0.08);
+}
+
+/* ---------- 自己紹介 ---------- */
+.about-card {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+  align-items: flex-start;
+}
+
+.about-avatar {
+  flex-shrink: 0;
+}
+
+.avatar-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--crimson), #1a0a0a);
+  border: 2px solid rgba(201,168,76,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  /* アバターのグロー */
+  box-shadow: 0 0 30px rgba(139,32,32,0.4);
+}
+
+.about-text p {
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.about-info {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-info li {
+  display: flex;
+  gap: 16px;
+}
+
+.about-info .label {
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  min-width: 60px;
+  text-transform: uppercase;
+}
+
+/* ---------- スキル ---------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.skill-card {
+  padding: 28px 24px;
+  text-align: center;
+}
+
+.skill-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.skill-card h3 {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.skill-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+/* スキルバー */
+.skill-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.skill-fill {
+  height: 100%;
+  width: 0;                              /* JSでアニメーション */
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+  border-radius: 2px;
+  transition: width 1.2s ease;
+}
+
+.skill-level {
+  font-family: var(--font-title);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* ---------- 制作物 ---------- */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.work-card {
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* カードの装飾ライン */
+.work-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.work-card:hover::before { opacity: 1; }
+
+.work-tag {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--crimson-glow);
+  border: 1px solid var(--crimson);
+  padding: 2px 10px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.work-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.work-card h3 {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.work-card p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.work-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 追加カード（点線スタイル） */
+.add-card {
+  border-style: dashed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 200px;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.add-card .work-icon { opacity: 0.4; }
+.add-card h3 { color: var(--text-muted); font-size: 0.9rem; }
+.add-card p { font-size: 0.8rem; }
+
+/* ---------- GitHub / コンタクト ---------- */
+.contact-box {
+  padding: 48px 40px;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-box p {
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  font-size: 0.95rem;
+}
+
+.contact-box .btn-primary,
+.contact-box .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-transform: uppercase;
+  margin: 8px;
+}
+
+/* 塗りつぶしボタン */
+.btn-primary {
+  background: linear-gradient(135deg, var(--crimson), #5a1010);
+  color: var(--white) !important;
+  border: 1px solid rgba(201,168,76,0.3);
+  box-shadow: 0 4px 20px rgba(139,32,32,0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--crimson-glow), var(--crimson));
+  box-shadow: 0 6px 28px rgba(139,32,32,0.5);
+  transform: translateY(-2px);
+}
+
+/* 枠線ボタン */
+.btn-ghost {
+  background: transparent;
+  color: var(--gold) !important;
+  border: 1px solid rgba(201,168,76,0.4);
+}
+
+.btn-ghost:hover {
+  background: rgba(201,168,76,0.08);
+  border-color: var(--gold);
+  box-shadow: 0 4px 16px rgba(201,168,76,0.15);
+}
+
+/* ---------- フッター ---------- */
+.footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid rgba(201,168,76,0.1);
+  font-family: var(--font-title);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+/* ---------- フェードインアニメーション ---------- */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.9s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* スクロールでフェードイン（JSが付与するクラス） */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- スマホ対応（レスポンシブ） ---------- */
+@media (max-width: 768px) {
+  /* ナビ */
+  .nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 60px; left: 0; right: 0;
+    background: rgba(13,13,20,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+
+  .nav ul.open { display: flex; }
+
+  .nav ul li a {
+    display: block;
+    padding: 14px 32px;
+    font-size: 0.85rem;
+  }
+
+  .nav-toggle { display: flex; }
+
+  /* 自己紹介 */
+  .about-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 28px 20px;
+    gap: 24px;
+  }
+
+  .about-info li { justify-content: center; }
+
+  /* ボタン */
+  .contact-box .btn-primary,
+  .contact-box .btn-ghost {
+    width: 100%;
+    justify-content: center;
+    margin: 6px 0;
+  }
+
+  .section { padding: 64px 16px; }
+  .contact-box { padding: 32px 20px; }
+}
+
+@media (max-width: 480px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .works-grid  { grid-template-columns: 1fr; }
+}
